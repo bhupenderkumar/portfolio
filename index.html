@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhupender Kumar — Senior AI/ML Engineer & Full Stack Architect</title>
+    <meta name="description" content="Senior AI/ML Engineer with 12+ years experience. Expert in Java, AI Agents, Claude Code, LangGraph, RAG, and production LLM systems.">
+    <meta property="og:title" content="Bhupender Kumar — Senior AI/ML Engineer">
+    <meta property="og:description" content="12+ years building production AI applications, LLM-integrated systems, and scalable cloud-native architectures.">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #141416;
+            --border: #27272a;
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --accent: #6d28d9;
+            --accent-light: #8b5cf6;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --amber: #f59e0b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(109, 40, 217, 0.15);
+            color: var(--accent-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(109, 40, 217, 0.3);
+        }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+        .hero .subtitle {
+            font-size: 20px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+        .hero .tagline {
+            font-size: 16px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+        .hero-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--accent-light); }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover { border-color: var(--muted); background: var(--surface); }
+
+        /* Sections */
+        section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+        section:last-child { border-bottom: none; }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .skill-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-card .icon { font-size: 20px; }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .skill-tag {
+            background: rgba(109, 40, 217, 0.1);
+            color: var(--accent-light);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .skill-tag.highlight {
+            background: rgba(34, 197, 94, 0.12);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        /* AI Tools */
+        .ai-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .ai-tool {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ai-tool .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            flex-shrink: 0;
+        }
+        .ai-tool-name { font-weight: 600; font-size: 14px; }
+        .ai-tool-desc { font-size: 12px; color: var(--muted); }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+        }
+        .project {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: border-color 0.2s;
+        }
+        .project:hover { border-color: var(--accent); }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .project h3 { font-size: 17px; font-weight: 600; }
+        .project-impact {
+            background: rgba(34, 197, 94, 0.12);
+            color: var(--green);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .project p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .project .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .project .tech-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--blue);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        /* Experience */
+        .timeline { position: relative; }
+        .timeline-item {
+            position: relative;
+            padding-left: 28px;
+            padding-bottom: 32px;
+            border-left: 2px solid var(--border);
+        }
+        .timeline-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+        }
+        .timeline-item:first-child::before { background: var(--green); }
+        .timeline-role {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .timeline-company {
+            font-size: 14px;
+            color: var(--accent-light);
+        }
+        .timeline-period {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .timeline-item ul {
+            list-style: none;
+            padding: 0;
+        }
+        .timeline-item li {
+            font-size: 14px;
+            color: var(--muted);
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        .timeline-item li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-light);
+        }
+
+        /* Certifications */
+        .certs {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .cert {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cert-icon { font-size: 24px; }
+        .cert-name { font-weight: 600; font-size: 14px; }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .contact-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+        }
+        .contact-item a {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .contact-item a:hover { text-decoration: underline; }
+        .contact-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 28px; }
+            .hero .subtitle { font-size: 16px; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero { padding: 48px 0 40px; }
+            section { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-badge">✦ OPEN TO OPPORTUNITIES</div>
+            <h1>Bhupender Kumar</h1>
+            <p class="subtitle">Senior AI/ML Engineer & Full Stack Architect</p>
+            <p class="tagline">12+ years building production AI applications, LLM-integrated systems, and scalable cloud-native architectures. I bridge traditional Java/Spring backend with modern AI agent systems.</p>
+            <div class="hero-links">
+                <a href="mailto:sharmakbhupender@gmail.com" class="btn-primary">✉ Get in Touch</a>
+                <a href="https://github.com/bhupenderkumar" class="btn-outline" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/bhupik" class="btn-outline" target="_blank">LinkedIn</a>
+                <a href="https://x.com/java_angular" class="btn-outline" target="_blank">𝕏 Twitter</a>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <section>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">12+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">$2.3M</div>
+                    <div class="stat-label">Revenue Generated</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">500K+</div>
+                    <div class="stat-label">Docs in RAG Pipeline</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">Retrieval Accuracy</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Developer Tools -->
+        <section>
+            <div class="section-label">What Sets Me Apart</div>
+            <h2 class="section-title">AI-Native Development</h2>
+            <p style="color: var(--muted); margin-bottom: 24px; font-size: 15px;">
+                I don't just use AI tools — I architect production systems around them. Daily tools in my workflow:
+            </p>
+            <div class="ai-tools">
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">Claude Code</div>
+                        <div class="ai-tool-desc">Autonomous coding & multi-file refactors</div>
+                    </div>
+                </div>
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">GitHub Copilot</div>
+                        <div class="ai-tool-desc">Inline completions & chat-driven dev</div>
+                    </div>
+                </div>
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">Amazon Kiro</div>
+                        <div class="ai-tool-desc">Spec-driven AI development</div>
+                    </div>
+                </div>
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">Cursor</div>
+                        <div class="ai-tool-desc">AI-first IDE workflows</div>
+                    </div>
+                </div>
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">LangGraph</div>
+                        <div class="ai-tool-desc">Multi-agent orchestration</div>
+                    </div>
+                </div>
+                <div class="ai-tool">
+                    <div class="dot"></div>
+                    <div>
+                        <div class="ai-tool-name">OpenCode / Antigravity</div>
+                        <div class="ai-tool-desc">Open-source AI dev tools</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section>
+            <div class="section-label">Technical Expertise</div>
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3><span class="icon">🤖</span> AI / ML</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">AI Agents</span>
+                        <span class="skill-tag highlight">Multi-Agent Systems</span>
+                        <span class="skill-tag highlight">RAG</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">LangGraph</span>
+                        <span class="skill-tag">Prompt Engineering</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Hugging Face</span>
+                        <span class="skill-tag">Fine-tuning</span>
+                        <span class="skill-tag">MLOps</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><span class="icon">🔌</span> AI APIs & Platforms</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">Claude API</span>
+                        <span class="skill-tag highlight">OpenAI GPT-4</span>
+                        <span class="skill-tag">AWS Bedrock</span>
+                        <span class="skill-tag">AWS SageMaker</span>
+                        <span class="skill-tag">Google Vertex AI</span>
+                        <span class="skill-tag">HF Inference API</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><span class="icon">⚙️</span> Backend & Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">Java</span>
+                        <span class="skill-tag highlight">Spring Boot</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Kotlin</span>
+                        <span class="skill-tag">GraphQL</span>
+                        <span class="skill-tag">Microservices</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><span class="icon">🎨</span> Frontend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Redux</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><span class="icon">☁️</span> Cloud & DevOps</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag highlight">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">GitHub Actions</span>
+                        <span class="skill-tag">Jenkins</span>
+                        <span class="skill-tag">CI/CD</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3><span class="icon">💾</span> Data & Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Redis</span>
+                        <span class="skill-tag">Elasticsearch</span>
+                        <span class="skill-tag">DynamoDB</span>
+                        <span class="skill-tag">Kafka</span>
+                        <span class="skill-tag">Pinecone</span>
+                        <span class="skill-tag">ChromaDB</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Projects -->
+        <section>
+            <div class="section-label">Production Impact</div>
+            <h2 class="section-title">Key AI/ML Projects</h2>
+            <div class="projects-grid">
+                <div class="project">
+                    <div class="project-header">
+                        <h3>Enterprise RAG Knowledge Engine</h3>
+                        <span class="project-impact">92% accuracy</span>
+                    </div>
+                    <p>Production RAG system for 500K+ financial documents with hybrid search (dense vector + BM25). Deployed on AWS SageMaker with automated retraining.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">ChromaDB</span>
+                        <span class="tech-tag">OpenAI</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">SageMaker</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3>Multi-Agent Compliance Automation</h3>
+                        <span class="project-impact">2 weeks → 2 days</span>
+                    </div>
+                    <p>Autonomous multi-agent system for financial compliance with specialized AI agents for document analysis, risk scoring, and report generation.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangGraph</span>
+                        <span class="tech-tag">Claude API</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Multi-Agent</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3>LLM-Powered Trading Intelligence</h3>
+                        <span class="project-impact">$2.3M revenue</span>
+                    </div>
+                    <p>AI market analysis platform with real-time data feeds, advanced prompt engineering and guardrails, achieving 85% signal accuracy.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">GPT-4</span>
+                        <span class="tech-tag">Claude 3.5</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Prompt Engineering</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3>Network Anomaly Detection</h3>
+                        <span class="project-impact">96% accuracy</span>
+                    </div>
+                    <p>Deep learning system processing 2M+ events/day with automated retraining pipelines and model versioning.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Elasticsearch</span>
+                        <span class="tech-tag">MLOps</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px; color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Open Source Projects</h3>
+            <div class="projects-grid">
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/agent-master" target="_blank" style="color: inherit; text-decoration: none;">Multi-Agent Copilot</a></h3>
+                        <span class="project-impact">5 AI Agents</span>
+                    </div>
+                    <p>VS Code extension orchestrating 5 specialized AI agents (Planner, Coder, Tester, Reviewer, Docs) for collaborative coding via @multiAgentCopilot.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">VS Code API</span>
+                        <span class="tech-tag">GitHub Copilot</span>
+                        <span class="tech-tag">Multi-Agent</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/sentinel" target="_blank" style="color: inherit; text-decoration: none;">Sentinel MCP Server</a></h3>
+                        <span class="project-impact">3 Agents</span>
+                    </div>
+                    <p>Autonomous security testing framework via MCP. Recon, Exploit, and Report agents perform pen testing through Claude Desktop or Cursor.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">MCP</span>
+                        <span class="tech-tag">Multi-Agent</span>
+                        <span class="tech-tag">Security</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/solana-mcp-server" target="_blank" style="color: inherit; text-decoration: none;">Solana MCP Server</a></h3>
+                        <span class="project-impact">31 Tools</span>
+                    </div>
+                    <p>Java + Spring Boot MCP server for Solana blockchain. Wallet management, token operations, Solana Pay, meme coin creation, and network switching.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java 21</span>
+                        <span class="tech-tag">Spring Boot 3.5</span>
+                        <span class="tech-tag">Spring AI MCP</span>
+                        <span class="tech-tag">Solana</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/video-edit" target="_blank" style="color: inherit; text-decoration: none;">ClipAI — AI Video Editor</a></h3>
+                        <span class="project-impact">Live Demo</span>
+                    </div>
+                    <p>AI-powered video editing platform. Upload a video, AI analyzes and edits automatically with intro/outro, music, and effects. Browser-based with FFmpeg WASM.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">FFmpeg WASM</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/sagemaker-loan-ai" target="_blank" style="color: inherit; text-decoration: none;">SageMaker Loan Prediction</a></h3>
+                        <span class="project-impact">Full MLOps</span>
+                    </div>
+                    <p>Complete ML pipeline on AWS SageMaker with XGBoost. One-command train, deploy, and retrain with Flask web UI for live predictions.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">AWS SageMaker</span>
+                        <span class="tech-tag">XGBoost</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/figmatoreact" target="_blank" style="color: inherit; text-decoration: none;">Figma → React Converter</a></h3>
+                        <span class="project-impact">Bidirectional</span>
+                    </div>
+                    <p>Convert Figma designs to React components with live preview and one-click GitHub push. Supports bidirectional HTML/React ↔ Figma JSON conversion.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Figma API</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Express</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/shiksha" target="_blank" style="color: inherit; text-decoration: none;">Shiksha — School Management</a></h3>
+                        <span class="project-impact">5 Contributors</span>
+                    </div>
+                    <p>Full-stack school management PWA — attendance, homework, fees, WhatsApp notifications, birthday reminders. Works offline on any phone.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">Supabase</span>
+                        <span class="tech-tag">PWA</span>
+                    </div>
+                </div>
+                <div class="project">
+                    <div class="project-header">
+                        <h3><a href="https://github.com/bhupenderkumar/firststep-ai" target="_blank" style="color: inherit; text-decoration: none;">FirstStep AI — Lesson Planner</a></h3>
+                        <span class="project-impact">Production</span>
+                    </div>
+                    <p>AI generates branded PNG lesson-plan posters from teacher diary photos using Groq Vision OCR. Auto-shared to parents via WhatsApp.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Next.js</span>
+                        <span class="tech-tag">Groq Vision</span>
+                        <span class="tech-tag">Vercel OG</span>
+                        <span class="tech-tag">Supabase</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section>
+            <div class="section-label">Career</div>
+            <h2 class="section-title">Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-role">Senior AI/ML Engineer & Software Architect</div>
+                    <div class="timeline-company">Lab49</div>
+                    <div class="timeline-period">Jun 2021 — Present</div>
+                    <ul>
+                        <li>Architected enterprise RAG pipeline with 92% retrieval accuracy for 500K+ docs</li>
+                        <li>Built Multi-Agent Orchestration System with LangGraph + Claude API</li>
+                        <li>LLM trading platform generating $2.3M revenue</li>
+                        <li>Microservices architecture supporting 10,000+ concurrent users at &lt;200ms</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-role">Java Software Engineer</div>
+                    <div class="timeline-company">Colt Technology Services</div>
+                    <div class="timeline-period">Sep 2018 — May 2021</div>
+                    <ul>
+                        <li>Full-stack apps with Java Spring Boot + Angular, 20% efficiency gains</li>
+                        <li>ELK Stack dashboards reducing incident response time by 40%</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-role">Software Engineer</div>
+                    <div class="timeline-company">Bureau Veritas Group</div>
+                    <div class="timeline-period">Oct 2016 — Sep 2018</div>
+                    <ul>
+                        <li>Workflow utility reducing processing time by 90% (3 days → 20 minutes)</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-role">Software Engineer</div>
+                    <div class="timeline-company">DXC Technology</div>
+                    <div class="timeline-period">Oct 2015 — Jan 2017</div>
+                    <ul>
+                        <li>Lazy Loading optimization for JAXB, .NET integration tooling</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-role">Mobile Application Developer</div>
+                    <div class="timeline-company">Canon India</div>
+                    <div class="timeline-period">Oct 2014 — Oct 2015</div>
+                    <ul>
+                        <li>Cross-platform apps, 4.8/5 rating, awarded 'Best Trainee'</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section>
+            <div class="section-label">Credentials</div>
+            <h2 class="section-title">Certifications & Education</h2>
+            <div class="certs">
+                <div class="cert">
+                    <span class="cert-icon">🏆</span>
+                    <div>
+                        <div class="cert-name">AWS Certified ML — Specialty</div>
+                    </div>
+                </div>
+                <div class="cert">
+                    <span class="cert-icon">☕</span>
+                    <div>
+                        <div class="cert-name">SCJP — Sun Certified Java Programmer</div>
+                    </div>
+                </div>
+                <div class="cert">
+                    <span class="cert-icon">✅</span>
+                    <div>
+                        <div class="cert-name">ISTQB — Software Testing</div>
+                    </div>
+                </div>
+                <div class="cert">
+                    <span class="cert-icon">🎓</span>
+                    <div>
+                        <div class="cert-name">B.Tech CS — Delhi Technological University</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section>
+            <div class="section-label">Let's Connect</div>
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-label">Email</div>
+                    <a href="mailto:sharmakbhupender@gmail.com">sharmakbhupender@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Phone</div>
+                    <a href="tel:+919717267473">+91-9717267473</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">LinkedIn</div>
+                    <a href="https://linkedin.com/in/bhupik" target="_blank">linkedin.com/in/bhupik</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">GitHub</div>
+                    <a href="https://github.com/bhupenderkumar" target="_blank">github.com/bhupenderkumar</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Twitter</div>
+                    <a href="https://x.com/java_angular" target="_blank">@java_angular</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-label">Location</div>
+                    <span>Delhi, India 🇮🇳</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Bhupender Kumar. Built with AI-assisted development.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
